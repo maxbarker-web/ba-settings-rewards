@@ -14,7 +14,7 @@ const past=[
 ];
 const $=selector=>document.querySelector(selector),app=$('#app'),dialog=$('#redemption');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state={screen:'wallet',selected:'scoop',mode:'code',notifications:false,appearance:'Light',returnFocus:null};
+let state={screen:'profile',selected:'scoop',mode:'code',notifications:false,appearance:'Light',returnFocus:null};
 const reward=()=>rewards.find(item=>item.id===state.selected);
 const image=item=>`<img class="vendor-image" src="./assets/${item.image}" alt="">`;
 const back=(screen,label)=>`<button class="back" data-screen="${screen}" aria-label="${label}"><img src="./assets/chevronback.svg" alt=""></button>`;
@@ -30,7 +30,6 @@ function fit(){
 }
 function controls(){
  document.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===state.mode)));
- document.querySelectorAll('.page-list [data-screen]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.screen===state.screen)));
  $('#scenario-note').textContent=({code:'Provided by vendor · Copy code at checkout',qr:'Provided by vendor · Scan QR at checkout',link:'Provided by vendor · Open in-app browser'})[state.mode];
 }
 function navigate(screen){closeSheet();state.screen=screen;render();app.scrollTop=0;}
@@ -105,5 +104,5 @@ document.addEventListener('click',event=>{
 });
 dialog.addEventListener('close',()=>{if(dialog.open)return;app.inert=false;if(state.returnFocus?.isConnected)state.returnFocus.focus();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open)closeSheet();});
-$('#reset').addEventListener('click',()=>{const mode=state.mode;closeSheet();state={screen:'wallet',selected:'scoop',mode,notifications:false,appearance:'Light',returnFocus:null};$('#phone').classList.remove('dark-preview');render();app.scrollTop=0;$('#announcement').textContent='Preview restarted';});
+$('#reset').addEventListener('click',()=>{const mode=state.mode;closeSheet();state={screen:'profile',selected:'scoop',mode,notifications:false,appearance:'Light',returnFocus:null};$('#phone').classList.remove('dark-preview');render();app.scrollTop=0;$('#announcement').textContent='Preview restarted';});
 addEventListener('resize',fit);render();document.fonts.ready.then(fit);
